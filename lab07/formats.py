@@ -25,7 +25,7 @@ def _convert(value: str):
         return True
     if low in ("false", "no"):
         return False
-    
+
     body = value[1:] if value[:1] in ("+", "-") else value
 
     if _is_digits(body):
@@ -37,3 +37,34 @@ def _convert(value: str):
             return float(value)
 
     return value
+
+
+def parse_settings(lines: list[str]) -> dict:
+    result = {}
+    current_list = None
+
+    for raw in lines:
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+
+        if line == "-" or line.startswith("- "):
+            if current_list is not None:
+                current_list.append(_convert(line[1:].strip()))
+            continue
+
+        if ":" not in line:
+            continue
+
+        key, value = line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+
+        if value == "":
+            current_list = []
+            result[key] = current_list
+        else:
+            current_list = None
+            result[key] = _convert(value)
+
+    return result
