@@ -95,3 +95,33 @@ def _json_str(s: str) -> str:
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'
+
+
+def _json_dump(value, level: int) -> str:
+    inner = "  " * (level + 1)
+    outer = "  " * level
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return repr(value)
+    if isinstance(value, str):
+        return _json_str(value)
+    if isinstance(value, dict):
+        if not value:
+            return "{}"
+        parts = [inner + _json_str(str(k)) + ": " + _json_dump(value[k], level + 1)
+                 for k in sorted(value, key=str)]
+        return "{\n" + ",\n".join(parts) + "\n" + outer + "}"
+    if isinstance(value, (list, tuple)):
+        if not value:
+            return "[]"
+        parts = [inner + _json_dump(v, level + 1) for v in value]
+        return "[\n" + ",\n".join(parts) + "\n" + outer + "]"
+    
+    return _json_str(str(value))
+
+
+def records_to_json(records: list[dict]) -> str:
+    return _json_dump(records, 0)
