@@ -9,3 +9,10 @@ identity = np.eye(3)
 
 print(hours)
 print(hours.shape, hours.ndim, hours.size, hours.dtype)
+
+# Задание 2
+print(hours[2])
+print(hours[-1])
+print(hours[2:6])
+print(hours[::2])
+print(hours[::-1])
