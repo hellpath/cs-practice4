@@ -31,10 +31,11 @@ def _convert(value: str):
     if _is_digits(body):
         return int(value)
 
-    if body.count(".") == 1:
-        left, right = body.split(".")
+    fixed = body.replace(",", ".")
+    if fixed.count(".") == 1:
+        left, right = fixed.split(".")
         if _is_digits(left) and _is_digits(right):
-            return float(value)
+            return float(value.replace(",", "."))
 
     return value
 
@@ -119,7 +120,7 @@ def _json_dump(value, level: int) -> str:
             return "[]"
         parts = [inner + _json_dump(v, level + 1) for v in value]
         return "[\n" + ",\n".join(parts) + "\n" + outer + "]"
-    
+
     return _json_str(str(value))
 
 
