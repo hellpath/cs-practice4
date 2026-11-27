@@ -30,3 +30,26 @@ print(temperatures[0])
 print(temperatures[:, -1])
 print(temperatures[:2, 1:])
 print(temperatures[0:2, 1:3])
+
+# Задание 4
+matrix = np.arange(1, 26).reshape(5, 5)
+
+part_1 = matrix[:3]
+print(part_1)
+print(part_1.shape)
+
+part_2 = matrix[-2:]
+print(part_2)
+print(part_2.shape)
+
+part_3 = matrix[:, :2]
+print(part_3)
+print(part_3.shape)
+
+part_4 = matrix[1:4, 2:5]
+print(part_4)
+print(part_4.shape)
+
+part_5 = matrix[-2:, -2:]
+print(part_5)
+print(part_5.shape)
