@@ -68,3 +68,30 @@ def parse_settings(lines: list[str]) -> dict:
             result[key] = _convert(value)
 
     return result
+
+
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    merged = []
+    for row in rows:
+        info = extra.get(row.get(key))
+        if info is None:
+            merged.append(dict(row))
+        else:
+            item = dict(info)
+            item.update(row)
+            merged.append(item)
+    return merged
+
+
+def _json_str(s: str) -> str:
+    escapes = {'"': '\\"', "\\": "\\\\", "\n": "\\n", "\r": "\\r",
+               "\t": "\\t", "\b": "\\b", "\f": "\\f"}
+    out = []
+    for ch in s:
+        if ch in escapes:
+            out.append(escapes[ch])
+        elif ord(ch) < 0x20:
+            out.append("\\u%04x" % ord(ch))
+        else:
+            out.append(ch)
+    return '"' + "".join(out) + '"'
