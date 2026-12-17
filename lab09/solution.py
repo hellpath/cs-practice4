@@ -23,3 +23,7 @@ def cap_above(values, limit):
     arr = np.array(values).copy()
     arr[arr > limit] = limit
     return arr.tolist()
+
+def celsius_to_fahrenheit(values):
+    arr = np.array(values)
+    return (arr * 9 / 5 + 32).tolist()
