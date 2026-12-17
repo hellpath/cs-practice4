@@ -32,3 +32,22 @@ def matrix_multiply(left, right):
 def transpose_matrix(matrix):
     arr = np.array(matrix)
     return arr.T.tolist()
+
+
+def solve_system(matrix, vector):
+    a = np.array(matrix)
+    b = np.array(vector
+    result = np.linalg.solve(a, b)
+    return np.round(result, 6).tolist()
+
+
+def tensor_channel_mean(tensor):
+    arr = np.array(tensor)
+    return arr.mean(axis=-1).tolist()
+
+
+def point_distance(first, second):
+    a = np.array(first)
+    b = np.array(second)
+    dist = np.linalg.norm(a - b)
+    return round(float(dist), 6)
