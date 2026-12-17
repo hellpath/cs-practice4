@@ -36,7 +36,7 @@ def transpose_matrix(matrix):
 
 def solve_system(matrix, vector):
     a = np.array(matrix)
-    b = np.array(vector
+    b = np.array(vector)
     result = np.linalg.solve(a, b)
     return np.round(result, 6).tolist()
 
