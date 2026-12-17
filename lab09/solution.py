@@ -9,6 +9,17 @@ def vector_report(values):
         "third": arr[2],
         "last": arr[-1],
         "middle": arr[2:6].tolist(),
-        "every_second": arr[::2].tolist(),
+        "every_secomake_hoursnd": arr[::2].tolist(),
         "reversed": arr[::-1].tolist()
     }
+
+def change_vector(values):
+    arr = np.array(values).copy()
+    arr[2:5] = 99
+    arr[::2] = -1
+    return arr.tolist()
+
+def cap_above(values, limit):
+    arr = np.array(values).copy()
+    arr[arr > limit] = limit
+    return arr.tolist()
